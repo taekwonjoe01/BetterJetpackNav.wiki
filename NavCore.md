@@ -1,10 +1,10 @@
 # NavCore Wiki
-## Latest Release Notes
-## Getting Started
 So you're using the Navigation Architecture Component, and you want a nice, safe way for your Fragments to understand where they are in the lifecycle of Navigation? This is the library for you! 
 
 Here I create a state-machine that listens to the navigation engine and lets your Fragments and Activities know when a new Fragment is navigated to (or back to) and when it is considered the single "live" fragment. 
 
+## Latest Release Notes
+## Getting Started
 ```
 
 class SomeFragament : BaseNavFragment() {
