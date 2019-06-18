@@ -24,6 +24,8 @@ allprojects {
 
 `implementation 'com.github.taekwonjoe01.BetterJetpackNav:navcore:1.0.0-rc1'`
 
+[Checkout the NavCore wiki!](https://github.com/taekwonjoe01/toolbox/wiki/NavCore)
+
 ### NavUI
 
 ```
@@ -43,11 +45,6 @@ allprojects {
     implementation 'com.github.taekwonjoe01.BetterJetpackNav:navui:1.0.0-rc1'
 ```
 
-## [NavCore](https://github.com/taekwonjoe01/toolbox/wiki/NavCore)
-
-[Checkout the wiki!](https://github.com/taekwonjoe01/toolbox/wiki/NavCore)
-
-## [NavUI](https://github.com/taekwonjoe01/toolbox/wiki/NavUI)
+[Checkout the NavUI wiki!](https://github.com/taekwonjoe01/toolbox/wiki/NavUI)
 
 
-[Checkout the wiki!](https://github.com/taekwonjoe01/toolbox/wiki/NavUI)
