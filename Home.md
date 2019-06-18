@@ -1,4 +1,3 @@
 # Welcome to the toolbox wiki!
-
-<NavCore>
+[NavCore Wiki](https://github.com/taekwonjoe01/toolbox/wiki/NavCore)
 <NavUI>
