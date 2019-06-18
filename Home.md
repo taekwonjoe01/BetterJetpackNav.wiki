@@ -10,7 +10,8 @@ So you're using the Navigation Architecture Component, and you want a nice, safe
 
 Here I create a state-machine that listens to the navigation engine and lets your Fragments and Activities know when a new Fragment is navigated to (or back to) and when it is considered the single "live" fragment. 
 
-`
+```
+
 class SomeFragament : BaseNavFragment() {
 
     override fun onCurrentNavFragment(destination: NavDestination) {
@@ -21,8 +22,10 @@ class SomeFragament : BaseNavFragment() {
         // This Fragment was navigated away from, but might still be on the backstack.
     }
 }
-`
-`
+
+```
+```
+
 class MainActivity : NavigationActivity() {
     override val navigationGraphResourceId = R.navigation.main_nav_graph
     override val navigationHostResourceId = R.id.navHost
@@ -35,6 +38,7 @@ class MainActivity : NavigationActivity() {
         // The activity now has a reference to the Fragment that is currently active in the navigation.
     }
 }
-`
+
+```
 
 ## [NavUI](https://github.com/taekwonjoe01/toolbox/wiki/NavUI)
