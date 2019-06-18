@@ -16,10 +16,31 @@ allprojects {
     repositories {
         google()
         jcenter()
-        **maven { url 'https://jitpack.io' }** // Add this line in your PROJECT level build.gradle
+        maven { url 'https://jitpack.io' } // Add this line in your PROJECT level build.gradle
     }
 }
 
+```
+
+`implementation 'com.github.taekwonjoe01.BetterJetpackNav:navcore:1.0.0-rc1'`
+
+### NavUI
+
+```
+
+allprojects {
+    repositories {
+        google()
+        jcenter()
+        maven { url 'https://jitpack.io' } // Add this line in your PROJECT level build.gradle
+    }
+}
+
+```
+
+```
+    implementation 'com.github.taekwonjoe01.BetterJetpackNav:navcore:1.0.0-rc1'
+    implementation 'com.github.taekwonjoe01.BetterJetpackNav:navui:1.0.0-rc1'
 ```
 
 ## [NavCore](https://github.com/taekwonjoe01/toolbox/wiki/NavCore)
