@@ -5,8 +5,8 @@ Here I create a state-machine that listens to the navigation engine and lets you
 
 ## Latest Release Notes
 ## Getting Started
+All your Fragments that are in the navigation_graph.xml file must be children on `BaseNavFragment`. Your `BaseNavFragment` children now have overridable methods `onCurrentNavFragment` and `onNotCurrentNavFragment` that defile the lifecycle similarly to all other lifecycle callbacks.
 ```
-
 class SomeFragament : BaseNavFragment() {
 
     override fun onCurrentNavFragment(destination: NavDestination) {
@@ -17,10 +17,9 @@ class SomeFragament : BaseNavFragment() {
         // This Fragment was navigated away from, but might still be on the backstack.
     }
 }
-
 ```
+You Activity can get references to these Fragments safely via its own overridable method.
 ```
-
 class MainActivity : NavigationActivity() {
     override val navigationGraphResourceId = R.navigation.main_nav_graph
     override val navigationHostResourceId = R.id.navHost
@@ -33,7 +32,6 @@ class MainActivity : NavigationActivity() {
         // The activity now has a reference to the Fragment that is currently active in the navigation.
     }
 }
-
 ```
 
 ## Usage
