@@ -40,5 +40,7 @@ class MainActivity : NavigationActivity() {
 }
 
 ```
+[Checkout the wiki!](https://github.com/taekwonjoe01/toolbox/wiki/NavCore)
 
 ## [NavUI](https://github.com/taekwonjoe01/toolbox/wiki/NavUI)
+[Checkout the wiki!](https://github.com/taekwonjoe01/toolbox/wiki/NavUI)
