@@ -10,13 +10,17 @@ Both libraries are AndroidX libraries, and any project wishing to use them must 
 
 ### NavCore
 
-`allprojects {
+```
+
+allprojects {
     repositories {
         google()
         jcenter()
         **maven { url 'https://jitpack.io' }** // Add this line in your PROJECT level build.gradle
     }
-}`
+}
+
+```
 
 ## [NavCore](https://github.com/taekwonjoe01/toolbox/wiki/NavCore)
 So you're using the Navigation Architecture Component, and you want a nice, safe way for your Fragments to understand where they are in the lifecycle of Navigation? This is the library for you! 
