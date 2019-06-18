@@ -8,6 +8,7 @@ The second library, navui, is built on the first, and provides a much better and
 ## Setup
 Both libraries are AndroidX libraries, and any project wishing to use them must first migrate to AndroidX.
 ### NavCore
+
 `
 
 allprojects {
