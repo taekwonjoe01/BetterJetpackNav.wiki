@@ -5,15 +5,17 @@ Here I create a state-machine that listens to the navigation engine and lets you
 
 ## Latest Release Notes
 ## Getting Started
-All your Fragments that are in the navigation_graph.xml file must be children on `BaseNavFragment`. Your `BaseNavFragment` children now have overridable methods `onCurrentNavFragment` and `onNotCurrentNavFragment` that defile the lifecycle similarly to all other lifecycle callbacks.
-```
-class SomeFragament : BaseNavFragment() {
+All your Fragments that are in the navigation_graph.xml file that are children of `PrimaryNavFragment` will receive the following lifecycle overrides for convenience.
 
-    override fun onCurrentNavFragment(destination: NavDestination) {
+You can declare alternate Fragments that do not inherit PrimaryNavFragment in your navigation graph, and these will be ignored by the Navigation lifecycle engine. This allows for flexibility with Fragments declared that are dialogs, or Fragments inside of Fragments.
+```
+class SomeFragament : PrimaryNavFragment() {
+
+    open fun onStartPrimaryNavFragment(destination: NavDestination) {
         // Between here and onNotCurrentNavFragment, this Fragment is active in the NavController.
     }
 
-    override fun onNotCurrentNavFragment() {
+    open fun onStopPrimaryNavFragment() {
         // This Fragment was navigated away from, but might still be on the backstack.
     }
 }
@@ -28,13 +30,8 @@ class MainActivity : NavigationActivity() {
         setContentView(R.layout.activity_main)
     }
 
-    override fun onNavigated(baseNavFragment: BaseNavFragment) {
-        // The activity now has a reference to the Fragment that is currently active in the navigation.
+    override fun afterPrimaryNavigation(primaryNavFragment: PrimaryNavFragment) {
+        // The activity now has a reference to the PrimaryNavFragment that is currently active in the navigation.
     }
 }
 ```
-
-## Usage
-TODO
-
-## Older Release Notes
