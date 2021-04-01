@@ -1,19 +1,77 @@
 # NavUI Wiki
-The Navigation Architecture component sample apps provide decent examples of how to build and launch your first Single-Activity Multi-Fragment Android app, but there are a lot of basic, fundamental missing features that any app will want. 
+This Library creates a Better Jetpack Navigation Experience. Many features are added that most applications will desire at some point. 
 
-Generally, a Single-Activity Multi-Fragment architecture consists of the Activity inflating a view with a Toolbar and NavigationView (Side or Bottom). Then, each "screen" exists as a Fragment that will be managed by a Fragment manager. 
+This library creates 3 different types of Navigation Activity that a client activity can utilize to jump-start their application development:
+-Side Navigation (With a Navigation Drawer)
+-Bottom Navigation
+-No Navigation
 
-This architecture is missing a crucial feature that any app will need - a way for these Fragments (or Screens) to configure the Toolbar/Navigation View which they are the current navigation!
+Each of these are flexible, can be extended, overridden, and styled 100% by client Activities. 
 
-Maybe, your Fragment wants to make runtime changes to the Toolbar, like set the title, subtitle, Icons, action menu, or its visibility state? That's harder than it should be to do in this architecture, and usually the state is not persisted from Fragment to Fragment. 
+## Why use Navigation Activity?
+You define "screens" as Fragments. You want your Screens to make tweaks to the Navigation View or Toolbar at runtime that **only** applies to that screen. You want these tweaks to be persisted with the lifecycle of that screen. You don't want to think about it! 
 
-This library does this for you! You can choose your Activity Navigation Style (Side Drawer Navigation, Bottom Navigation, or No Navigation View at all). You can style these layouts any way you like and then proceed to make your "screens" (or Fragments). Each Fragment has it's own "Config" that is read by the Activity when navigation occurs, and the Activity's layout is configured according to that. These configurations are persisted through screen rotations and forward/backways navigations! Make runtime changes, and they also persist!
+You want to make these customizations either in xml (Navigation Graph) or at runtime. 
 
-## Latest Release Notes
+You want these runtime changes to automatically persist through lifecycle events (like navigations to other screens or rotations).
+
 ## Getting Started
-TODO
+### Side Navigation Activity
+Your Activity:
+```
+class SideNavActivity : NavViewActivity() {
+    override val navViewDelegate = JetpackSideNavDelegate(this, R.menu.side_nav_menu, R.navigation.side_nav_graph)
+}
 
-## Usage
-TODO
+```
+Your Navigation Graph:
+```
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+            xmlns:app="http://schemas.android.com/apk/res-auto"
+            android:id="@+id/main_nav_graph"
+            app:startDestination="@id/firstRootFragment">
 
-## Older Release Notes
+
+    <fragment android:id="@+id/firstRootFragment" android:name="com.hutchins.navuitest.side.FirstRootFragment"
+              android:label="FirstRootFragment">
+        <action android:id="@+id/action_firstRootFragment_to_firstAFragment" app:destination="@id/firstAFragment"/>
+    </fragment>
+    <fragment android:id="@+id/firstAFragment" android:name="com.hutchins.navuitest.side.FirstAFragment"
+              android:label="FirstAFragment">
+    </fragment>
+    
+</navigation>
+```
+`label` on the Navigation Graph will be the Title Bar text of the Fragment when it is navigated to (If the Toolbar is configured to show, that is!). 
+
+You menu resource xml file: 
+```
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/firstRootFragment"
+        android:title="First Root"/>
+</menu>
+```
+
+Your FirstRootFragment:
+```
+class FirstRootFragment : JetpackScreenFragment() {
+    override fun onStartPrimaryNavFragment(destination: NavDestination) {
+        super.onStartPrimaryNavFragment(destination)
+        // Called when this Fragment is no longer the current Screen
+    }
+
+    override fun onStopPrimaryNavFragment() {
+        super.onStopPrimaryNavFragment()
+        // Called when this Fragment is the current Screen.
+    }
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+        // TODO Inflate your view and return it. 
+    }
+}
+```
+
+This gives you a kickstarted Activity with a Side Navigation Drawer. There will only be one item in the side navigation drawer, but you can add more by adding `JetpackScreenFragment`s to the Navigation Graph and adding their IDs to the menu resource file. 
