@@ -6,6 +6,12 @@ The first library, [NavCore](https://github.com/taekwonjoe01/toolbox/wiki/NavCor
 The second library, [NavUI](https://github.com/taekwonjoe01/toolbox/wiki/NavUI), is built on the first, and provides a much better and complete Jetpack structure for a single-activity multiple-fragment Android architecture. It defines a single activity that has a layout with a Toolbar and some sort of "Navigation View", and then provides a synchronized, state-persistent API for Fragments to interact with that UI in safe, legal ways. Provided with this library is a few ready-to-go Activities and Fragments that are ready to use in your libraries today! But if it doesn't meet your needs, the library provides a "build your own" abstraction. 
 
 ## Update Notes
+### 3.0.0
+-Updated dependencies to support navigation architecture component up to versions 2.3.4.
+-Added unit tests.
+-Fixed bugs.
+-Refactored public API related to Navigation Delegate flexibility. This allows for clients to have more control over defining and styling Activity layout files, but still allowing the features of the Navigation UI to work. 
+
 ### 2.0.0
 -Updated gradle
 -navCore and navUI minSdk set to 14, compile versino to 29
