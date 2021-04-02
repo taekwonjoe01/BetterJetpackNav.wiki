@@ -1,5 +1,5 @@
 # Features of NavUI
-## Screen Fragment Toolbar Customization
+## Screen Fragment Toolbar Behavior
 The following calls are a subset of the Toolbar customization options available to a JetpackScreenFragment. 
 ### At runtime:
 ```
@@ -60,7 +60,7 @@ class MyScreenFragment : JetpackScreenFragment() {
     </fragment>
 ```
 
-## Navigation View Customization
+## Navigation View Behavior
 Another subset of features
 ### At runtime:
 ```
@@ -149,3 +149,75 @@ class MyScreenFragment : JetpackScreenFragment() {
 You won't have any bugs where two or more Fragments change the Toolbar or Navigation View at the same time. All changes are carefully synchronized on the lifecycle of navigation. 
 
 You also don't have to worry about calling the customizations at the wrong time in the lifecycle. If the calls are made at the wrong time, they are queued up behind-the-scenes and ran when the ScreenFragment becomes the active screen. If an asynchronous task is running when you navigate away, and it makes a modification to the toolbar, you'll see the modification when you come back to the screen. For free!
+
+## Back button and/or UpButton overrides per Screen
+```
+class MyScreenFragment : JetpackScreenFragment() {
+    
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+        ...
+        upButtonOverrideProvider.setUpButtonOverride(object : NavigationOverrideClickListener {
+            override fun onClick(): Boolean {
+                // Do stuff, and return true if you handled this up request, or false if you want normal navigation to take place.
+                return true
+            }
+        })
+        backButtonOverrideProvider.setBackButtonOverride(object : NavigationOverrideClickListener {
+            override fun onClick(): Boolean {
+                // Do stuff, and return true if you handled this up request, or false if you want normal navigation to take place.
+                return true
+            }
+        })
+        ...
+        return view
+    }
+
+}
+```
+
+## UI Styling and Customization
+### At runtime:
+```
+class SideNavActivity : NavViewActivity() {
+    override val navViewDelegate = JetpackSideNavDelegate(this, R.menu.side_nav_menu, R.navigation.side_nav_graph)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val toolbar = navViewDelegate.toolbar
+        toolbar.setTitleTextAppearance(this, R.style.SideToolbarTitleTextAppearance)
+        toolbar.setSubtitleTextAppearance(this, R.style.SideToolbarSubTitleTextAppearance)
+        toolbar.setBackgroundColor(ContextCompat.getColor(this, android.R.color.holo_blue_dark))
+        navViewDelegate.upDrawable.color = ContextCompat.getColor(this, android.R.color.holo_blue_light)
+    }
+}
+```
+
+### Or Design your own xml Activity Layout
+You can create your own layout file for the activity layout if desired. The Nav UI library needs to know the ids of various layout elements, which you can find inside the JetpackSideNavDelegate, JetpackNoNavDelegate, and JetpackBottomNavDelegate. Each Delegate requires there be a FrameLayout with the id `navHost` in the activity layout resource, as this will be where the NavHostFragment will be placed. 
+
+I recommend starting with copying the source layout files for your desired Navigation View. 
+
+[The source files for Navigation Activities](https://github.com/taekwonjoe01/BetterJetpackNav/tree/master/navui/src/main/res/layout)
+
+After creating your own layout resource file for the activity, you must sub-class the appropriate Jetpack Navigation Delegate and override the variables that point to the new resource file:
+```
+class CustomLayoutBottomNavigationDelegate(navViewActivity: NavViewActivity, navigationMenuResId: Int, navGraphResId: Int): JetpackBottomNavDelegate(navViewActivity, navigationMenuResId, navGraphResId) {
+
+    override val activityLayoutResId: Int = R.layout.activity_main
+    
+    // The following are needed if you changed the resource Ids from the defaults:
+//    override val constraintLayoutResId: Int = R.id.constraintLayout
+
+//    override val appBarLayoutResId: Int = R.id.toolbarLayoutId
+
+//    override val toolbarResId: Int = R.id.toolbarId
+
+//    override val bottomNavResId: Int = R.id.bottonNavigationViewId
+    
+}
+
+class BottomNavActivity : NavViewActivity() {
+    override val navViewDelegate = CustomLayoutBottomNavigationDelegate(this, R.menu.side_nav_menu, R.navigation.side_nav_graph)
+}
+```
