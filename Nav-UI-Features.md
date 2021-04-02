@@ -177,6 +177,7 @@ class MyScreenFragment : JetpackScreenFragment() {
 
 ## UI Styling and Customization
 ### At runtime:
+These are a subset of customizable options at runtime. This mostly shows how to gain safe references to the Toolbar or Navigation View.
 ```
 class SideNavActivity : NavViewActivity() {
     override val navViewDelegate = JetpackSideNavDelegate(this, R.menu.side_nav_menu, R.navigation.side_nav_graph)
