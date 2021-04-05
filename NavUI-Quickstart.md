@@ -60,12 +60,12 @@ Your FirstRootFragment:
 class FirstRootFragment : JetpackScreenFragment() {
     override fun onStartPrimaryNavFragment(destination: NavDestination) {
         super.onStartPrimaryNavFragment(destination)
-        // Called when this Fragment is no longer the current Screen
+        // Called when this Fragment is the current Screen.
     }
 
     override fun onStopPrimaryNavFragment() {
         super.onStopPrimaryNavFragment()
-        // Called when this Fragment is the current Screen.
+        // Called when this Fragment is no longer the current Screen
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
